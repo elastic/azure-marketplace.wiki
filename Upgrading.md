@@ -1,30 +1,61 @@
 Here is a guide that can be used to upgrade your existing cluster that was setup using the arm templates.
 
+
+# Elasticsearch:
+
 1. Follow the guide located here for upgrades: https://www.elastic.co/guide/en/elasticsearch/reference/current/rolling-upgrades.html
 2. Stop the elastic service after disabling shard allocation.
+
+Change `{ES_VERSION}` with the version you wish to install.
+
 ```
 sudo monit stop elasticsearch
-```
-3. Install [Debian package sources](https://www.elastic.co/guide/en/elasticsearch/reference/current/deb.html)
-4. After apt sources have been updated upgrade the existing packages
-```
-sudo apt-get update && sudo apt-get upgrade
+wget -q "https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-{ES_VERSION}.deb" -O elasticsearch.deb
+sudo dpkg -i elasticsearch.deb
 ```
 
-5. Upgrade any existing plugins
-```
-cd /usr/share/elasticsearch/
-bin/elasticsearch-plugin remove x-pack
-bin/elasticsearch-plugin remove mapper-size
-bin/elasticsearch-plugin remove repository-azure
+when prompted for jvm.options file override press `N` to keep the current file.
 
-bin/elasticsearch-plugin install x-pack --batch
-bin/elasticsearch-plugin install mapper-size
-bin/elasticsearch-plugin install repository-azure
+Reinstall any plugin that you had already installed on the old version e.g
+
 ```
-6. Restart the service
+sudo /usr/share/elasticsearch/bin/elasticsearch-plugin remove x-pack
+sudo /usr/share/elasticsearch/bin/elasticsearch-plugin install x-pack --batch
 ```
-monit monitor all
-monit status elasticsearch
-monit start elasticsearch
+
+When you are ready to bring the node up.
+
 ```
+sudo monit start elasticsearch
+```
+
+# Kibana
+
+Change `{KIBANA_VERSION}` to the version you wish to install.
+
+```
+sudo service kibana stop
+wget -q "https://artifacts.elastic.co/downloads/kibana/kibana-{KIBANA_VERSION}-amd64.deb" -O kibana.deb
+sudo dpkg -i kibana.deb
+```
+**NOTE:** `Unpacking kibana (X) over (Y) ...` might take a couple of minutes.
+
+When prompted to override `kibana.yml` press `N`
+
+Reinstall any plugin that you had already installed on the old version e.g
+```
+sudo /usr/share/kibana/bin/kibana-plugin remove x-pack
+sudo /usr/share/kibana/bin/kibana-plugin install x-pack
+```
+
+**NOTE:**  `Optimizing and caching browser bundles...` might take a couple of minutes
+
+When you are ready to bring the kibana server back up:
+
+```
+sudo service kibana start
+```
+
+
+
+
