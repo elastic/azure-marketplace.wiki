@@ -4,7 +4,7 @@ Here is a guide that can be used to upgrade your existing cluster that was setup
 # Elasticsearch:
 For each node, one by one:
 1. Follow Step 1 (disable shard allocation) and, optionally, Step 2 (perform a synced flush) of the guide located here for upgrades: https://www.elastic.co/guide/en/elasticsearch/reference/current/rolling-upgrades.html
-2. Stop the elastic service after disabling shard allocation.
+2. Stop the elastic service (make sure you disabled shard allocation!)
 
 Change `{ES_VERSION}` with the version you wish to install.
 
