@@ -8,6 +8,8 @@ Here is a guide that can be used to upgrade your existing cluster that was setup
 
 Change `{ES_VERSION}` with the version you wish to install.
 
+**NOTE**: the `monit` commands might return `/etc/monit/monitrc:290: Include failed -- Success '/etc/monit/conf-enabled/*'` this can be ignored.
+
 ```
 sudo monit stop elasticsearch
 wget -q "https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-{ES_VERSION}.deb" -O elasticsearch.deb
